@@ -8,4 +8,4 @@ A new app, written from the start.
 - A daily reminder at the time you choose
 - Pages you have opened can be read without internet
 
-If Android refuses to install it over the old app, remove the old app first. Your account is not affected.
+It installs over the old app. There is nothing to remove first.
