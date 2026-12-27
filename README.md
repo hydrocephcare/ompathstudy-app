@@ -8,4 +8,4 @@ One screen that shows www.ompathstudy.com, with Android's own tabs, file upload,
 
 **Releasing:** raise `versionCode` and `versionName` in `app/build.gradle`, write `NEWS.md`, push to `main`, then run the "Android app" workflow with *publish* ticked. It is tested on two emulated phones first. After that, set `LATEST_APP` in the website so older apps offer the update.
 
-The signing key is in the repository secrets. Without it, phones refuse updates: keep a copy somewhere safe.
+The signing key is in the repository secrets, and the owner keeps a copy. Without it phones refuse updates.

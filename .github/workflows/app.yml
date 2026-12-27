@@ -1,7 +1,7 @@
 name: Android app
 on:
   push:
-    branches: [main, app-2]
+    branches: [main]
   workflow_dispatch:
     inputs:
       publish: { description: "Publish this build for students", type: boolean, default: false }
@@ -30,9 +30,7 @@ jobs:
         run: |
           cp app/build/outputs/apk/release/app-release.apk OmpathStudy.apk; ls -l OmpathStudy.apk
           SIGNER=$(ls -d $ANDROID_HOME/build-tools/*/apksigner | tail -1)
-          $SIGNER verify --print-certs OmpathStudy.apk | grep -i "SHA-256"
-          curl -sL -o /tmp/last.apk https://github.com/${{ github.repository }}/releases/latest/download/OmpathStudy.apk
-          echo "Published now:"; $SIGNER verify --print-certs /tmp/last.apk | grep -iE "DN|SHA-256" || true
+          $SIGNER verify --print-certs OmpathStudy.apk | tee /dev/stderr | grep -qi "dbcaa6568c7f8a8f8cded4d55530ca3f768c028aeb17436b20519735dd6ba232"
       - uses: actions/upload-artifact@v4
         with: { name: app, path: OmpathStudy.apk }
   phone:

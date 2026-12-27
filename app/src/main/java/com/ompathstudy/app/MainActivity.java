@@ -72,7 +72,7 @@ public class MainActivity extends ComponentActivity {
     private static final String[] PATHS = {"/", "/blog", "/practice", "/papers", "/me"};
     private static final int[] NAMES = {R.string.tab_home, R.string.tab_notes, R.string.tab_practice, R.string.tab_papers, R.string.tab_me};
     private static final int[] ICONS = {R.drawable.tab_home, R.drawable.tab_notes, R.drawable.tab_practice, R.drawable.tab_papers, R.drawable.tab_me};
-    private static final String APK = "https://github.com/2023mkumbchb-source/ompathstudy-mobile/releases/latest/download/OmpathStudy.apk";
+    private static final String APK = "https://github.com/hydrocephcare/ompathstudy-app/releases/latest/download/OmpathStudy.apk";
 
     private WebView web;
     private LinearLayout root, tabs;

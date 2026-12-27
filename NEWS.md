@@ -8,4 +8,4 @@ A new app, written from the start.
 - A daily reminder at the time you choose
 - Study without internet: your year of notes, questions and cards is kept on the phone
 
-It installs over the old app. There is nothing to remove first.
+If you have the old OmpathStudy app, remove it first. Your account is not affected.
