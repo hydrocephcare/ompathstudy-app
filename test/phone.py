@@ -43,7 +43,12 @@ ask = urllib.request.Request("https://www.ompathstudy.com/api/offline?year=1&kin
 NOTE = json.load(urllib.request.urlopen(ask, timeout=60))["rows"][5]["slug"]; print("note never opened before:", NOTE)
 print(adb("install", "-r", "OmpathStudy.apk", t=180))
 sh("logcat -c")
-sh(f"monkey -p {APP} -c android.intent.category.LAUNCHER 1"); time.sleep(2); shot("start")
+for _ in range(8):  # a freshly started emulator can be too busy to open anything, or show "Pixel Launcher isn't responding"
+    if find("isn't responding"): tap("^Wait$", 3)
+    sh(f"am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {APP}/.MainActivity", 90); time.sleep(3)
+    if APP in sh("dumpsys activity activities | grep -m1 -i ResumedActivity") and not find("isn't responding"): break
+    time.sleep(10)
+shot("start")
 web = re.search(r"\((?:com\.google\.android\.webview|com\.android\.webview|com\.android\.chrome), (\d+)", sh("dumpsys webviewupdate"))
 print("web component:", web and web.group(1))
 if web and int(web.group(1)) < 90:  # an emulator that never updated: the app must say what to do, not show a blank page
