@@ -44,6 +44,10 @@ NOTE = json.load(urllib.request.urlopen(ask, timeout=60))["rows"][5]["slug"]; pr
 print(adb("install", "-r", "OmpathStudy.apk", t=180))
 sh("logcat -c")
 sh(f"monkey -p {APP} -c android.intent.category.LAUNCHER 1"); time.sleep(2); shot("start")
+web = re.search(r"\((?:com\.google\.android\.webview|com\.android\.webview|com\.android\.chrome), (\d+)", sh("dumpsys webviewupdate"))
+print("web component:", web and web.group(1))
+if web and int(web.group(1)) < 90:  # an emulator that never updated: the app must say what to do, not show a blank page
+    see("too-old-message", "Update needed", 60); print("FAILED:" if failed else "everything passed", failed); sys.exit(1 if failed else 0)
 see("home", "Good (morning|afternoon|evening)", 90)
 tap("^Notes$"); see("notes", "Study notes")
 tap("^Practice$"); see("practice", "five questions")
