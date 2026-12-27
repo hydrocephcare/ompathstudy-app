@@ -238,6 +238,7 @@ public class MainActivity extends ComponentActivity {
         title.setText(R.string.offline_title);
         title.setTextColor(Color.WHITE);
         title.setTextSize(24);
+        title.setGravity(Gravity.CENTER);
         title.setTypeface(Typeface.SERIF, Typeface.BOLD);
         text.setText(R.string.offline_text);
         text.setTextColor(getColor(R.color.off_night));
@@ -271,7 +272,7 @@ public class MainActivity extends ComponentActivity {
         if (video != null) { closeVideo(); return; }
         if (failed) { if (web.canGoBack()) { failed = false; web.goBack(); } else moveTaskToBack(true); return; }
         if (page != null && path.equals("/")) { moveTaskToBack(true); return; }
-        if (page != null && isRoot) { go("/"); return; }
+        if (page != null && isRoot) { tab = "home"; paint(); go("/"); return; }
         if (web.canGoBack()) web.goBack();
         else if (!path.equals("/")) go("/");
         else moveTaskToBack(true);
@@ -287,7 +288,7 @@ public class MainActivity extends ComponentActivity {
         if ("ompathstudy".equals(uri.getScheme())) return Links.SITE + "/auth/callback" + (uri.getEncodedQuery() == null ? "" : "?" + uri.getEncodedQuery());
         return Links.ours(uri.toString()) ? uri.toString() : null;
     }
-    @Override protected void onNewIntent(@NonNull Intent intent) { super.onNewIntent(intent); setIntent(intent); String to = target(intent); if (to != null) open(to); }
+    @Override protected void onNewIntent(@NonNull Intent intent) { super.onNewIntent(intent); setIntent(intent); String to = target(intent); if (to != null) { tab = "home"; paint(); open(to); } }
 
     private void inBrowser(String url) {
         try { new CustomTabsIntent.Builder().setShowTitle(true).build().launchUrl(this, Uri.parse(url)); }
