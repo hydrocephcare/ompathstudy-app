@@ -1,0 +1,46 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace = "com.ompathstudy.app"
+    compileSdk = 36
+    defaultConfig {
+        applicationId = "com.ompathstudy.app"
+        minSdk = 24
+        targetSdk = 36
+        // Raise both for every release, and LATEST_APP in the website's src/lib/phoneApp.ts to the same name.
+        versionCode = 200
+        versionName = "2.0.0"
+    }
+    buildFeatures { buildConfig = true }
+    signingConfigs {
+        release {
+            def path = System.getenv("ANDROID_KEYSTORE_PATH")
+            if (path) {
+                storeFile = file(path)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            signingConfig = signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError = true; disable "GradleDependency", "AndroidGradlePluginVersion", "SetJavaScriptEnabled" }
+}
+
+dependencies {
+    implementation "androidx.activity:activity:1.11.0"
+    implementation "androidx.core:core:1.17.0"
+    implementation "androidx.core:core-splashscreen:1.2.0"
+    implementation "androidx.browser:browser:1.9.0"
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
+    implementation "androidx.webkit:webkit:1.14.0"
+    testImplementation "junit:junit:4.13.2"
+}

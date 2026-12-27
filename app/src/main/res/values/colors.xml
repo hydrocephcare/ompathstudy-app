@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#155B52</color><color name="accent">#5EEAD4</color>
+    <color name="day">#FFFFFF</color><color name="night">#0F1F26</color>
+    <color name="off_day">#52616B</color><color name="off_night">#AEBDC2</color>
+</resources>
