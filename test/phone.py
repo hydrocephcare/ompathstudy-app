@@ -38,6 +38,9 @@ def tap(text, wait=20):
     print("     could not find to tap:", text, flush=True); return False
 def back(): sh("input keyevent 4"); time.sleep(2)
 
+import json, urllib.request
+ask = urllib.request.Request("https://www.ompathstudy.com/api/offline?year=1&kind=articles&page=0", headers={"User-Agent": "Mozilla/5.0 OmpathApp-test"})
+NOTE = json.load(urllib.request.urlopen(ask, timeout=60))["rows"][5]["slug"]; print("note never opened before:", NOTE)
 print(adb("install", "-r", "OmpathStudy.apk", t=180))
 sh("logcat -c")
 sh(f"monkey -p {APP} -c android.intent.category.LAUNCHER 1"); time.sleep(2); shot("start")
@@ -66,11 +69,13 @@ see("reminder-on", "Every day|Daily reminder")
 alarm = sh(f"dumpsys alarm | grep -c {APP}.RING"); print("     alarms set:", alarm.strip())
 if alarm.strip() in ("", "0"): failed.append("reminder alarm")
 tap("^Dark mode$"); time.sleep(2); see("dark", "Dark mode")
+sh("input swipe 500 900 500 1500 400"); tap("^Save$"); see("year-saved", "is on this phone", 90)
 sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(3); see("sideways", "Practice")
 sh("settings put system user_rotation 0"); time.sleep(2)
 sh("svc wifi disable; svc data disable"); time.sleep(4)
 sh(f"am force-stop {APP}"); sh(f"monkey -p {APP} -c android.intent.category.LAUNCHER 1"); see("opened-offline", "No internet|Good (morning|afternoon|evening)|offline", 40)
-tap("^Practice$"); see("practice-offline", "Cards due today|No internet"); tap("^Papers$"); see("papers-offline", "Past papers|No internet"); tap("^Home$"); time.sleep(1)
+tap("^Practice$"); see("practice-offline", "Cards due today|No internet"); tap("^Papers$"); see("papers-offline", "Past papers|No internet"); tap("^Notes$"); see("notes-offline", "Study notes")
+sh(f"am start -a android.intent.action.VIEW -d 'https://www.ompathstudy.com/blog/{NOTE}' {APP}"); see("note-offline", "On this page|min read"); tap("^Home$"); time.sleep(1)
 sh("svc wifi enable; svc data enable"); time.sleep(6); see("online-again", "Good (morning|afternoon|evening)", 60)
 crash = [l for l in sh("logcat -d -b crash").splitlines() if APP in l]
 if crash: failed.append("crash"); print("\n".join(crash[:40])); print(sh("logcat -d -b crash")[:4000])

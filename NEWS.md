@@ -6,6 +6,6 @@ A new app, written from the start.
 - Take photos of a paper and upload them
 - Save PDFs, print and share
 - A daily reminder at the time you choose
-- Pages you have opened can be read without internet
+- Study without internet: your year of notes, questions and cards is kept on the phone
 
 It installs over the old app. There is nothing to remove first.
